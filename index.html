@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rodrigo Leiva Cheik Ali - Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            --accent-color: #3498db;
+            --text-dark: #2c3e50;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --shadow-light: 0 5px 20px rgba(0,0,0,0.1);
+            --shadow-heavy: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+     /* Navegación flotante */
+.floating-nav {
+    position: fixed;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Puntos de navegación */
+.nav-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.2); /* color más visible sobre fondo blanco */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    border: 1px solid #ccc; /* un borde sutil */
+}
+
+.nav-dot.active {
+    background: #5b21b6;
+    transform: scale(1.3);
+}
+
+.nav-dot:hover {
+    transform: scale(1.2);
+    background: #5b21b6;
+}
+
+
+/* Tooltips */
+.nav-tooltip {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.8); /* negro semitransparente sigue funcionando sobre blanco */
+    color: white;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    white-space: nowrap;
+}
+
+.nav-dot:hover .nav-tooltip {
+    opacity: 1;
+}
+
+        /* Partículas de fondo */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(50px);
+                opacity: 0;
+            }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+        }
+
+        /* Sección Hero */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            transform: translateY(50px);
+            opacity: 0;
+            animation: heroFadeIn 1s ease forwards 0.5s;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: white;
+            color: var(--text-dark);
+            box-shadow: var(--shadow-light);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--text-dark);
+        }
+
+        /* Secciones */
+        .section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+
+        /* Sección Acerca de */
+        .about-section {
+            background: white;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .profile-card {
+            background: var(--primary-gradient);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            transform: rotateY(-10deg);
+            box-shadow: var(--shadow-heavy);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: rotateY(0deg) scale(1.05);
+        }
+
+      .profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: 5px solid white;
+    margin: 0 auto 20px;
+    overflow: hidden; /* Para que la imagen quede recortada en círculo */
+}
+
+.profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+}
+
+        .profile-info h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-info .role {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: white;
+            color: var(--text-dark);
+            transform: translateY(-5px);
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-light);
+        }
+
+        /* Sección Habilidades */
+        .skills-section {
+            background: var(--bg-light);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: var(--shadow-light);
+            transition: transform 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+        }
+
+        .skill-category h3 {
+            color: var(--text-dark);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .skill-name {
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .skill-percentage {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--primary-gradient);
+            border-radius: 4px;
+            width: 0;
+            transition: width 1.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Sección Proyectos */
+        /* Ajuste de tarjetas de proyectos */
+
+
+/* Hace que el contenedor del cuerpo crezca */
+
+
+/* Empuja los enlaces al fondo */
+
+        .projects-section {
+            background: white;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+             display: flex;
+    flex-direction: column;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary-gradient);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .project-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .project-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .project-body {
+              display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+            padding: 25px;
+        }
+
+        .project-description {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tech-item {
+            background: #e3f2fd;
+            color: #1976d2;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 10px;
+             margin-top: auto;
+        }
+
+        .project-link {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .project-link:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* Sección Contacto */
+        .contact-section {
+            background: var(--dark-gradient);
+            color: white;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateX(10px);
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--accent-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 20px;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.02);
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer p {
+            margin-bottom: 20px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .footer-social a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Animaciones */
+        @keyframes heroFadeIn {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .fade-in-up {
+            transform: translateY(50px);
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+
+        .fade-in-up.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .floating-nav {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .profile-card {
+                transform: none;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .skill-card {
+    perspective: 1000px;
+    width: 100%;
+    height: 150px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.skill-card div {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.6s;
+    box-shadow: var(--shadow-light);
+    padding: 15px;
+}
+
+.skill-front {
+    background: var(--primary-gradient);
+    color: white;
+    font-size: 1.2rem;
+    gap: 10px;
+}
+
+.skill-front i {
+    font-size: 2rem;
+}
+
+.skill-back {
+    background: white;
+    color: var(--text-dark);
+    transform: rotateY(180deg);
+    text-align: center;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.skill-card:hover .skill-front {
+    transform: rotateY(180deg);
+}
+
+.skill-card:hover .skill-back {
+    transform: rotateY(360deg);
+}
+.skill-card {
+  perspective: 1000px;
+  width: 100%;
+  height: 150px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.skill-card div {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 15px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.6s;
+  box-shadow: var(--shadow-light);
+  padding: 15px;
+}
+
+.skill-front {
+  background: var(--primary-gradient);
+  color: white;
+  font-size: 1.2rem;
+  gap: 10px;
+  text-align: center;
+}
+
+.skill-front i {
+  font-size: 2rem;
+}
+
+.skill-back {
+  background: white;
+  color: var(--text-dark);
+  transform: rotateY(180deg);
+  text-align: center;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  padding: 10px;
+}
+
+.skill-card:hover .skill-front {
+  transform: rotateY(180deg);
+}
+
+.skill-card:hover .skill-back {
+  transform: rotateY(360deg);
+}
+/* Grilla de las tarjetas */
+.skills-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+/* Espaciado entre categorías */
+.skill-category {
+  margin-bottom: 50px;
+}
+
+.skill-category h3 {
+  margin-bottom: 25px;
+  color: var(--text-dark);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.project-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-heavy);
+}
+.contact-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 15px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  color: inherit; /* mantiene el color */
+  text-decoration: none; /* saca subrayado */
+}
+
+.contact-item:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateX(10px);
+}
+
+    </style>
+</head>
+<body>
+    <!-- Partículas de fondo -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navegación flotante -->
+    <nav class="floating-nav">
+        <div class="nav-dot active" data-section="hero">
+            <div class="nav-tooltip">Inicio</div>
+        </div>
+        <div class="nav-dot" data-section="about">
+            <div class="nav-tooltip">Acerca de</div>
+        </div>
+        <div class="nav-dot" data-section="skills">
+            <div class="nav-tooltip">Habilidades</div>
+        </div>
+        <div class="nav-dot" data-section="projects">
+            <div class="nav-tooltip">Proyectos</div>
+        </div>
+        <div class="nav-dot" data-section="contact">
+            <div class="nav-tooltip">Contacto</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section id="hero" class="hero">
+            <div class="hero-content">
+                <h1>Rodrigo Leiva Cheik Ali</h1>
+                <p class="subtitle">Java Full Stack Developer</p>
+                <p class="hero-description">
+                    Desarrollador apasionado especializado en crear soluciones tecnológicas innovadoras
+                    con Java y tecnologías modernas. Enfocado en la excelencia técnica y
+                    el aprendizaje continuo.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        <i class="fas fa-code"></i> Ver Proyectos
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <i class="fas fa-envelope"></i> Contactar
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section about-section">
+            <div class="section-content">
+                <h2 class="section-title fade-in-up">Acerca de Mí</h2>
+                <div class="about-content">
+                    <div class="profile-card fade-in-up">
+                        <div class="profile-img">
+                           <img src="img/foto.png" alt="">
+                        </div>
+                        <div class="profile-info">
+                            <h2>Rodrigo Leiva</h2>
+                            <p class="role">Junior Java Developer</p>
+                            <div class="social-links">
+                                <a href="mailto:rodrigo012.alca@gmail.com" class="social-link">
+                                    <i class="fas fa-envelope"></i>
+                                </a>
+                                <a href="https://www.linkedin.com/in/rodrigo-leiva-cheik-ali-3a7a0623b/" class="social-link">
+                                    <i class="fab fa-linkedin"></i>
+                                </a>
+                                <a href="https://github.com/RodrigoLeivaCheikAli" class="social-link">
+                                    <i class="fab fa-github"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-text fade-in-up">
+                        <p>
+                            Soy un desarrollador de software apasionado, actualmente cursando el último año 
+                            de la Tecnicatura Superior en Desarrollo de Software. Me especializo en 
+                            desarrollo Java Full Stack con un creciente interés en ciberseguridad y 
+                            sistemas inteligentes.
+                        </p>
+                        <p>
+                            Mi enfoque se centra en crear soluciones tecnológicas innovadoras, con una 
+                            mentalidad de aprendizaje continuo y adaptabilidad. Tengo experiencia trabajando 
+                            en proyectos colaborativos y siempre busco implementar las mejores prácticas 
+                            de desarrollo.
+                        </p>
+                        <p>
+                            Actualmente trabajo en P.I.E.P, una plataforma educativa inteligente que 
+                            combina educación con tecnología avanzadas.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<!-- Skills Section -->
+<section id="skills" class="section skills-section">
+  <div class="section-content">
+    <h2 class="section-title fade-in-up">Habilidades Técnicas</h2>
+
+    <!-- Lenguajes -->
+    <div class="skill-category fade-in-up">
+      <h3><i class="fas fa-code"></i> Lenguajes</h3>
+      <div class="skills-cards">
+        <div class="skill-card">
+          <div class="skill-front"><i class="fab fa-java"></i><h4>Java</h4></div>
+          <div class="skill-back"><p>Desarrollo de aplicaciones empresariales.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-cube"></i><h4>Visual Basic</h4></div>
+          <div class="skill-back"><p>Proyectos de escritorio y gestión de datos.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fab fa-html5"></i><h4>HTML / CSS</h4></div>
+          <div class="skill-back"><p>Maquetación web moderna y responsive.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fab fa-js"></i><h4>JavaScript</h4></div>
+          <div class="skill-back"><p>Interactividad y funciones dinámicas.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-robot"></i><h4>Kotlin</h4></div>
+          <div class="skill-back"><p>Apps móviles en Android Studio.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-desktop"></i><h4>C#</h4></div>
+          <div class="skill-back"><p>ASP.NET y arquitectura MVC.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bases de Datos -->
+    <div class="skill-category fade-in-up">
+      <h3><i class="fas fa-database"></i> Bases de Datos</h3>
+      <div class="skills-cards">
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-database"></i><h4>SQL</h4></div>
+          <div class="skill-back"><p>Consultas y procedimientos almacenados.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-server"></i><h4>SQL Server</h4></div>
+          <div class="skill-back"><p>Gestión con SSMS.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-database"></i><h4>phpMyAdmin</h4></div>
+          <div class="skill-back"><p>Administración de bases MySQL.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Herramientas -->
+    <div class="skill-category fade-in-up">
+      <h3><i class="fas fa-tools"></i> Herramientas</h3>
+      <div class="skills-cards">
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-code"></i><h4>Visual Studio / VS Code</h4></div>
+          <div class="skill-back"><p>Entornos de desarrollo multiplataforma.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fab fa-android"></i><h4>Android Studio</h4></div>
+          <div class="skill-back"><p>Apps móviles con Java/Kotlin.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-file-alt"></i><h4>Microsoft Office</h4></div>
+          <div class="skill-back"><p>Word, Excel y PowerPoint.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fab fa-google-drive"></i><h4>Google Drive</h4></div>
+          <div class="skill-back"><p>Docs, Sheets y Presentations colaborativos.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Soft Skills -->
+    <div class="skill-category fade-in-up">
+      <h3><i class="fas fa-user-friends"></i> Soft Skills</h3>
+      <div class="skills-cards">
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-users"></i><h4>Trabajo en Equipo</h4></div>
+          <div class="skill-back"><p>Colaboración efectiva en proyectos grupales.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-bolt"></i><h4>Rápido Aprendizaje</h4></div>
+          <div class="skill-back"><p>Adaptación a nuevas tecnologías.</p></div>
+        </div>
+        <div class="skill-card">
+          <div class="skill-front"><i class="fas fa-check-circle"></i><h4>Responsabilidad</h4></div>
+          <div class="skill-back"><p>Compromiso y orientación a resultados.</p></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Projects Section -->
+<section id="projects" class="section projects-section">
+    <div class="section-content">
+        <h2 class="section-title fade-in-up">Proyectos Destacados</h2>
+        <div class="projects-grid">
+
+            <!-- Primer Proyecto: P.I.E.P -->
+            <div class="project-card fade-in-up">
+                <div class="project-header">
+                    <i class="fas fa-brain project-icon"></i>
+                    <h3 class="project-title">P.I.E.P</h3>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Plataforma educativa inteligente que utiliza tecnologías modernas para 
+                        crear experiencias de aprendizaje personalizadas. Integra inteligencia 
+                        artificial para adaptar el contenido según las necesidades de cada usuario.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-item">Javascript</span>
+                        <span class="tech-item">Supabase</span>
+                        <span class="tech-item">Inteligencia Artificial</span>
+                        <span class="tech-item">Metodologías Ágiles</span>
+                        <span class="tech-item">Trabajo en Equipo</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/benjaluduena/Proyecto-P.I.E.P" class="project-link">Ver</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segundo Proyecto: HorrorApp -->
+            <div class="project-card fade-in-up">
+                <div class="project-header">
+                    <i class="fas fa-ghost project-icon"></i>
+                    <h3 class="project-title">HorrorApp</h3>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Foro web interactivo que permite a los usuarios realizar publicaciones y explorar
+                        contenido de la comunidad en tiempo real. Integra APIs para gestión y actualización continua de datos.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-item">Javascript</span>
+                        <span class="tech-item">Visual Code</span>
+                        <span class="tech-item">APIs REST</span>
+                        <span class="tech-item">UI/UX Design</span>
+                        <span class="tech-item">Git</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/juanvalle17/HorrorApp" class="project-link">Ver</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tercer Proyecto: Turnero_Clinica -->
+            <div class="project-card fade-in-up">
+                <div class="project-header">
+                    <i class="fas fa-clinic-medical project-icon"></i>
+                    <h3 class="project-title">Turnero Clínica</h3>
+                </div>
+                <div class="project-body">
+                    <p class="project-description">
+                        Aplicación web para la gestión de turnos en clínicas. Permite reservar, modificar 
+                        y cancelar citas médicas de manera eficiente. Incluye control de disponibilidad de médicos, 
+                        integración con base de datos y funcionalidades CRUD.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-item">ASP.NET WebForms</span>
+                        <span class="tech-item">SQL Server</span>
+                        <span class="tech-item">CRUD</span>
+                        <span class="tech-item">UI/UX Design</span>
+                        <span class="tech-item">Git</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/RodrigoLeivaCheikAli/Turnero_Clinica" class="project-link">Ver</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="section-content">
+                <h2 class="section-title fade-in-up">Contacto</h2>
+                <div class="contact-content">
+                    <div class="contact-info fade-in-up">
+                        <h3>¡Trabajemos Juntos!</h3>
+                        <p style="margin-bottom: 30px; opacity: 0.9;">
+                            Estoy siempre abierto a nuevas oportunidades y colaboraciones. 
+                            No dudes en contactarme para discutir proyectos interesantes.
+                        </p>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong><br>
+                                rodrigo012.alca@gmail.com
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Teléfono</strong><br>
+                                +54 3572-607857
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Ubicación</strong><br>
+                                Córdoba, Argentina
+                            </div>
+                        </div>
+                        
+                       <a href="https://www.linkedin.com/in/rodrigo-leiva-cheik-ali-3a7a0623b/" target="_blank" class="contact-item">
+  <i class="fab fa-linkedin"></i>
+  <div>
+    <strong>LinkedIn</strong><br>
+    linkedin.com/in/rodrigoleivacheikali
+  </div>
+</a>
+
+<a href="https://github.com/RodrigoLeivaCheikAli" target="_blank" class="contact-item">
+  <i class="fab fa-github"></i>
+  <div>
+    <strong>GitHub</strong><br>
+    github.com/RodrigoLeivaCheikAli
+  </div>
+</a>
+
+                    </div>
+
+                    <div class="contact-form fade-in-up">
+                        <form>
+                            <div class="form-group">
+                                <label for="name">Nombre</label>
+                                <input type="text" id="name" class="form-control" placeholder="Tu nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" placeholder="tu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="subject">Asunto</label>
+                                <input type="text" id="subject" class="form-control" placeholder="Asunto del mensaje" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Mensaje</label>
+                                <textarea id="message" class="form-control" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">
+                                <i class="fas fa-paper-plane"></i> Enviar Mensaje
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Rodrigo Leiva Cheik Ali. Todos los derechos reservados.</p>
+            <div class="footer-social">
+                <a href="mailto:rodrigo012.alca@gmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="https://www.linkedin.com/in/rodrigo-leiva-cheik-ali-3a7a0623b/"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/RodrigoLeivaCheikAli"><i class="fab fa-github"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Crear partículas de fondo
+        function createParticles() {
+            const particles = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particles.appendChild(particle);
+            }
+        }
+
+        // Navegación suave
+        function smoothScroll() {
+            const navDots = document.querySelectorAll('.nav-dot');
+            const sections = document.querySelectorAll('section[id]');
+
+            navDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const targetSection = document.getElementById(this.dataset.section);
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+
+            // Actualizar navegación activa al hacer scroll
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    if (scrollY >= sectionTop) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navDots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (dot.dataset.section === current) {
+                        dot.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        // Animaciones al hacer scroll
+        function animateOnScroll() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        
+                        // Animar barras de habilidades
+                        if (entry.target.classList.contains('skill-category')) {
+                            const progressBars = entry.target.querySelectorAll('.skill-progress');
+                            progressBars.forEach(bar => {
+                                const width = bar.dataset.width;
+                                setTimeout(() => {
+                                    bar.style.width = width + '%';
+                                }, 200);
+                            });
+                        }
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            document.querySelectorAll('.fade-in-up').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Botones CTA con navegación suave
+        function setupCTAButtons() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        }
+
+        // Formulario de contacto
+        function setupContactForm() {
+            const form = document.querySelector('.contact-form form');
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Obtener datos del formulario
+                const formData = new FormData(this);
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const subject = document.getElementById('subject').value;
+                const message = document.getElementById('message').value;
+
+                // Crear enlace mailto
+                const mailtoLink = `mailto:rodrigo012.alca@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+                    `Nombre: ${name}\nEmail: ${email}\n\nMensaje:\n${message}`
+                )}`;
+                
+                // Abrir cliente de email
+                window.location.href = mailtoLink;
+
+                // Mostrar mensaje de confirmación
+                alert('¡Gracias por tu mensaje! Se abrirá tu cliente de email para enviar el mensaje.');
+            });
+        }
+
+   
+
+        // Inicializar todo cuando el DOM esté cargado
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            smoothScroll();
+            animateOnScroll();
+            setupCTAButtons();
+            setupContactForm();
+            parallaxEffect();
+
+            // Animación inicial del hero
+            setTimeout(() => {
+                document.querySelector('.hero-content').style.opacity = '1';
+                document.querySelector('.hero-content').style.transform = 'translateY(0)';
+            }, 500);
+        });
+
+        // Efectos adicionales de interactividad
+        document.addEventListener('mousemove', function(e) {
+            const cursor = document.querySelector('.cursor');
+            if (cursor) {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+            }
+        });
+
+        // Preloader simple
+        window.addEventListener('load', function() {
+            document.body.classList.add('loaded');
+        });
+    </script>
+</body>
